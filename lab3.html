@@ -1,0 +1,88 @@
+<html dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+*{box-sizing:border-box}
+body{background:#f0f2f5;color:#111;font-family:Arial,Tahoma,sans-serif;margin:0;padding:0}
+.navbar{background:#111;color:#fff;border-bottom:3px solid #ff2222;padding:14px 15px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
+.logo{font-weight:900;font-size:22px} .logo span{color:#ff2222}
+.points{background:#00c853;color:#fff;padding:8px 16px;border-radius:20px;font-size:17px;font-weight:900}
+.wrap{max-width:700px;margin:0 auto;padding:12px}
+.cover{height:160px;border-radius:16px;background:linear-gradient(135deg,#111,#ff2222,#ff8800);display:flex;align-items:flex-end;padding:16px;color:#fff}
+.cover h1{margin:0;font-size:26px;font-weight:900;text-shadow:0 2px 8px #000}
+.box{background:#fff;border-radius:16px;padding:18px;margin:12px 0;box-shadow:0 2px 10px #0002}
+.box h3{font-size:23px;font-weight:900;margin:8px 0}
+.box p{font-size:20px;font-weight:800;line-height:2;color:#222}
+input{width:100%;padding:13px;border-radius:10px;border:2px solid #ddd;background:#f9f9f9;color:#111;font-size:18px;font-weight:800;margin:7px 0;font-family:Arial}
+input:focus{border-color:#ff2222;outline:none;background:#fff}
+.btn{display:block;width:100%;background:#ff2222;color:#fff;padding:14px;border:none;border-radius:12px;font-weight:900;font-size:19px;cursor:pointer;margin-top:8px}
+.result{background:#111;color:#fff;border-radius:14px;padding:14px;margin:12px 0;overflow:hidden}
+.result img{max-width:100%;border-radius:10px}
+.hint{background:#fffbe6;border:1px dashed #e6a800;border-radius:12px;padding:13px;margin:12px 0}
+.hint summary{font-size:19px;font-weight:900;cursor:pointer;color:#b88600}
+.hint p{font-size:19px;font-weight:800;line-height:2}
+code{background:#000;color:#00ff00;padding:6px 10px;border-radius:6px;font-size:17px;word-break:break-all}
+.solved{background:#003d1a;color:#fff;border:2px solid #00c853;border-radius:16px;padding:16px;text-align:center;font-size:21px;font-weight:900;display:none}
+.protect{background:#e8f5e9;border:2px solid #00c853;border-radius:16px;padding:16px;margin:12px 0}
+.protect h3{color:#006400;font-size:22px;font-weight:900;margin:0}
+.protect p{font-size:19px;font-weight:800;line-height:2;color:#222}
+</style>
+</head>
+<body>
+<div class="navbar"><div class="logo">🛡️ Isako <span>School</span></div><div class="points">⭐ <span id="ptsTop">0</span> نقطة</div></div>
+<div class="wrap">
+<div id="solvedBox" class="solved"></div>
+<div class="cover"><h1>🧠 الدرس 3 - DOM XSS</h1></div>
+<div class="box"><h3>🎯 الهدف</h3><p>هادا اللاب فيه <b>DOM XSS</b> في وظيفة تتبع البحث. يستعمل <b style="color:#ff2222">document.write</b> اللي يكتب البيانات في الصفحة. و <b>document.write</b> يتعيطلو بـ بيانات من <b>location.search</b> اللي تقدر تتحكم فيه بـ URL تاع الموقع.<br><br>باش تحل اللاب، دير هجوم XSS ينادي <b style="color:#d32f2f">alert</b>.<br><b>المستوى:</b> APPRENTICE | <b>التصنيف:</b> DOM XSS in document.write sink using source location.search</p></div>
+<div class="box">
+<h3>🔍 Search</h3>
+<input id="searchInput" placeholder="اكتب واش تحوس... مثال: cat">
+<button class="btn" onclick="doSearch()">🔍 Search</button>
+<p>محاولاتك: <span id="tries">0</span></p>
+</div>
+<div class="box">
+<h3>📊 نتيجة البحث</h3>
+<div class="result" id="resultBox">
+<script>
+var params = new URLSearchParams(window.location.search);
+var q = params.get('search') || '';
+if(q){
+  // VULNERABLE: document.write sink with location.search source - no encoding!
+  document.write('<p style="font-size:18px;font-weight:900">🔎 نتائج البحث لـ: ' + q + '</p>');
+  document.write('<img src="' + q + '" onerror="this.style.display=\'none\'">');
+  document.write('<p style="color:#aaa;font-size:15px">📷 الصورة من البحث: ' + q + '</p>');
+} else {
+  document.write('<p style="color:#aaa;font-size:18px;font-weight:800">اكتب حاجة و اضرب Search باش تشوف النتيجة هنا...</p>');
+}
+</script>
+</div>
+<p style="font-size:16px;color:#888">💡 افتح Inspect و شوف وين تحطت الكلمة تاعك. راهي داخل img src!</p>
+</div>
+<div class="protect"><h3>🛡️ كيفاش تحمي روحك؟</h3><p><b>كي مطور:</b> ما تستعملش <b>document.write</b> مع بيانات من المستخدم! استعمل <b>textContent</b> بدل <b>innerHTML</b>، و ديما دير <b>encode</b> قبل ما تكتب في الصفحة.<br><b>كي مستخدم:</b> ماتضربش على روابط فيها كود غريب في الـ URL!</p></div>
+<div class="hint"><details><summary>💡 Hint 1</summary><p>دخل كلمة عشوائية في البحث. دير Inspect و شوف وين تحطت الكلمة تاعك. راهي داخل img src attribute.</p></details></div>
+<div class="hint"><details><summary>💡 Hint 2</summary><p>لازم تخرج من الـ img attribute قبل ما تدخل الـ svg تاعك. جرب تخرج بـ "></p></details></div>
+<div class="hint"><details><summary>🔓 Solution - الحل</summary><p>في خانة البحث دخل:</p>
+<code>&lt;svg onload=alert(1)&gt;</code>
+<p>ولا ادخل مباشرة بـ URL:</p>
+<code>lab3.html?search="&gt;&lt;svg onload=alert(1)&gt;</code>
+<p>الـ " تخرجك من الـ img attribute، و الـ svg ينفذ alert!</p></details></div>
+<div style="text-align:center;margin:15px"><a href="index.html"ارجع للصفحة الرئيسية</a></div>
+<div style="text-align:center;color:#888;font-size:15px;font-weight:800;padding:10px">Isako School © 2026 - للتعلم فقط</div>
+</div>
+<script>
+function doSearch(){
+  var v=document.getElementById('searchInput').value;
+  if(!v){ alert('اكتب حاجة قبل!'); return; }
+  var tries=parseInt(localStorage.getItem('tries3')||'0')+1;
+  localStorage.setItem('tries3',tries);
+  window.location.href='lab3.html?search='+encodeURIComponent(v);
+}
+window.onload=function(){
+  (async()=>{try{let s=await(await fetch('/api/points')).json();let pts={1:100,2:150,3:200,4:250,5:250,6:300};let p=0;s.solved.forEach(i=>p+=pts[i]||0);document.getElementById('ptsTop').innerText=p;if(s.solved.includes(3)){let b=document.getElementById('solvedBox');b.style.display='block';b.innerHTML='✅ حليتها من قبل! +200 نقطة<br><a href="index.html" style="color:#00ff00">⬅️ ارجع للصفحة الرئيسية</a>';}}catch(e){}})();
+  document.getElementById('tries').innerText=localStorage.getItem('tries3')||'0';
+  var q=new URLSearchParams(window.location.search).get('search')||'';
+  if(q && q.includes('<svg') && q.includes('alert(1)')){ (async()=>{let tk=await (await fetch('/api/token?lab=3')).json(); fetch('/api/solve',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({lab:3,token:tk.token})})})(); }
+  
+  var input=document.getElementById('searchInput');
+  if(q) input.value=q;
+};
+</script>
+<script>document.cookie="session=IsakoSecret123; path=/";</script></body></html>

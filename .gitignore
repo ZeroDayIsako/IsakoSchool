@@ -1,0 +1,5 @@
+*.bak
+__pycache__/
+points.json
+server.log
+fix5.html

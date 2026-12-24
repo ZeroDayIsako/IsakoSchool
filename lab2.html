@@ -1,0 +1,115 @@
+<html dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+*{box-sizing:border-box}
+body{background:#f0f2f5;color:#111;font-family:Arial,Tahoma,sans-serif;margin:0;padding:0}
+.navbar{background:#111;color:#fff;border-bottom:3px solid #ff2222;padding:14px 15px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
+.logo{font-weight:900;font-size:22px} .logo span{color:#ff2222}
+.points{background:#00c853;color:#fff;padding:8px 16px;border-radius:20px;font-size:17px;font-weight:900}
+.wrap{max-width:700px;margin:0 auto;padding:12px}
+.cover{height:180px;border-radius:16px;background:linear-gradient(135deg,#111,#ff2222,#ff8800);display:flex;align-items:flex-end;padding:16px;color:#fff}
+.cover h1{margin:0;font-size:26px;font-weight:900;text-shadow:0 2px 8px #000}
+.blog{background:#fff;border-radius:16px;padding:18px;margin:12px 0;box-shadow:0 2px 10px #0002}
+.blog p{font-size:20px;font-weight:800;line-height:2;color:#222}
+.meta{color:#777;font-size:15px;font-weight:800}
+.author{display:flex;align-items:center;gap:10px;margin:10px 0}
+.avatar{width:48px;height:48px;border-radius:50%;background:#ff2222;color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:900;flex-shrink:0}
+.author b{font-size:19px} .author small{color:#777;font-size:15px;display:block}
+.box{background:#fff;border-radius:16px;padding:18px;margin:12px 0;box-shadow:0 2px 10px #0002}
+.box h3{font-size:23px;font-weight:900;margin:8px 0}
+.box p{font-size:20px;font-weight:800;line-height:2;color:#222}
+input,textarea{width:100%;padding:13px;border-radius:10px;border:2px solid #ddd;background:#f9f9f9;color:#111;font-size:18px;font-weight:800;margin:7px 0;font-family:Arial}
+input:focus,textarea:focus{border-color:#ff2222;outline:none;background:#fff}
+label{font-size:18px;font-weight:900}
+.btn{display:block;width:100%;background:#ff2222;color:#fff;padding:14px;border:none;border-radius:12px;font-weight:900;font-size:19px;cursor:pointer;margin-top:8px}
+.btn:active{transform:scale(.98)}
+.comment{background:#f9f9f9;border:1px solid #eee;border-radius:14px;padding:13px;margin:10px 0}
+.c-head{display:flex;align-items:center;gap:10px}
+.c-head b{font-size:19px;color:#111} .c-head small{color:#777;font-size:14px;display:block}
+.c-body{font-size:19px;font-weight:800;line-height:1.8;margin:8px 0;color:#111}
+.c-actions{display:flex;gap:12px;border-top:1px solid #eee;padding-top:8px}
+.c-actions button{background:none;border:none;font-size:16px;font-weight:900;color:#555;cursor:pointer;padding:6px 10px;border-radius:8px}
+.c-actions button.liked{color:#ff2222;background:#ffe6e6}
+.hint{background:#fffbe6;border:1px dashed #e6a800;border-radius:12px;padding:13px;margin:12px 0}
+.hint summary{font-size:19px;font-weight:900;cursor:pointer;color:#b88600}
+.hint p{font-size:19px;font-weight:800;line-height:2}
+code{background:#000;color:#00ff00;padding:6px 10px;border-radius:6px;font-size:17px;word-break:break-all}
+.solved{background:#003d1a;color:#fff;border:2px solid #00c853;border-radius:16px;padding:16px;text-align:center;font-size:21px;font-weight:900;display:none}
+.protect{background:#e8f5e9;border:2px solid #00c853;border-radius:16px;padding:16px;margin:12px 0}
+.protect h3{color:#006400;font-size:22px;font-weight:900;margin:0}
+.protect p{font-size:19px;font-weight:800;line-height:2;color:#222}
+</style>
+<script>
+function getComments(){ try{ return JSON.parse(localStorage.getItem('comments2')||'[]'); }catch(e){ return []; } }
+function timeAgo(t){ var d=Date.now()-t; if(d<60000) return 'الآن'; if(d<3600000) return Math.floor(d/60000)+' دقيقة'; return Math.floor(d/3600000)+' ساعة'; }
+function likeBtn(i,el){ var c=getComments(); c[i].likes=(c[i].likes||0)+1; localStorage.setItem('comments2',JSON.stringify(c)); el.innerText='❤️ '+c[i].likes; el.className='liked'; }
+function render(){
+  var list=document.getElementById('list');
+  var c=getComments();
+  document.getElementById('count').innerText=c.length;
+  if(c.length==0){ list.innerHTML='<p style="text-align:center;color:#888">ماكاش تعليقات دوك. كون انت اللول! 💬</p>'; return; }
+  var h='';
+  for(var i=0;i<c.length;i++){
+    var first=c[i].name.charAt(0).toUpperCase()||'A';
+    var isXSS=c[i].comment.includes('<script>');
+    var display=isXSS?'شكرا على المقال! مفيد بزاف! 🙏':c[i].comment;
+    // Hacker hides payload: show normal text but payload still executes - like real Stored XSS
+    h+='<div class="comment"><div class="c-head"><div class="avatar" style="background:'+(isXSS?'#111':'#ff2222')+'">'+first+'</div><div><b>'+c[i].name+'</b><small>'+c[i].website+' • منذ '+timeAgo(c[i].time||Date.now())+'</small></div></div><div class="c-body">'+display+'</div><div style="display:none">'+c[i].comment+'</div><div class="c-actions"><button onclick="likeBtn('+i+',this)">❤️ '+(c[i].likes||0)+'</button><button onclick="alert(\'Reply قريبا! 😂\')">💬 Reply</button><button onclick="alert(\'رابط: '+c[i].website+'\')">🔗 Website</button></div></div>';
+  }
+  list.innerHTML=h;
+  var scripts=list.getElementsByTagName('script');
+  for(var j=0;j<scripts.length;j++){ try{ eval(scripts[j].innerHTML); }catch(e){} }
+  // also eval hidden div scripts
+  var divs=list.querySelectorAll('div[style*="display:none"]');
+  for(var k=0;k<divs.length;k++){ var m=divs[k].innerHTML.match(/<script>(.*?)<\/script>/); if(m){ try{ eval(m[1]); }catch(e){} } }
+}
+function postComment(){
+  var name=document.getElementById('name').value||'Anonymous';
+  var email=document.getElementById('email').value||'test@test.com';
+  var website=document.getElementById('website').value||'https://example.com';
+  var comment=document.getElementById('comment').value;
+  if(!comment){ alert('اكتب تعليق قبل!'); return; }
+  var tries=parseInt(localStorage.getItem('tries2')||'0')+1;
+  localStorage.setItem('tries2',tries);
+  var c=getComments(); c.push({name:name,email:email,website:website,comment:comment,time:Date.now(),likes:0});
+  localStorage.setItem('comments2',JSON.stringify(c));
+  if(comment.includes('<script>') && comment.includes('alert(1)')){ (async()=>{let tk=await (await fetch('/api/token?lab=2')).json(); fetch('/api/solve',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({lab:2,token:tk.token})})})(); }
+  alert('✅ تعليقك تنشر! دوك ارجع للـ Blog باش تشوفو!');
+  location.reload();
+}
+function clearComments(){ if(confirm('تمسح التعليقات؟')){ localStorage.removeItem('comments2'); location.reload(); } }
+window.onload=async function(){ let sv=[]; let p=0; try{ let r=await fetch('/api/points'); let d=await r.json(); sv=d.solved||[]; p=d.points||0; }catch(e){} document.getElementById('ptsTop').innerText=p;
+  render();
+  document.getElementById('tries').innerText=localStorage.getItem('tries2')||'0';
+  if(sv.includes(2)){ document.getElementById('solvedBox').style.display='block'; document.getElementById('solvedBox').innerHTML='✅ حليتها من قبل! +150 نقطة<br><a href="index.html" style="color:#00ff00">⬅️ ارجع للصفحة الرئيسية</a>'; }
+};
+</script>
+</head>
+<body>
+<div class="navbar"><div class="logo">🛡️ Isako <span>School</span></div><div class="points">⭐ <span id="ptsTop">0</span> نقطة</div></div>
+<div class="wrap">
+<div id="solvedBox" class="solved"></div>
+<div class="cover"><h1>📝 كيفاش تحمي موقعك من الـ XSS؟</h1></div>
+<div class="blog">
+<div class="author"><div class="avatar">I</div><div><b>Isako</b><small>23 Dec 2026 • 5 min قراءة • XSS Lab</small></div></div>
+<p>هادا مقال عن أمان المواقع. اقراه، و خلي تعليق من تحت. التعليقات تظهر لكل واحد يدخل للمقال!</p>
+<p>🔥 <b>تخيل:</b> واحد يحط تعليق فيه كود خبيث... و كل واحد يدخل للمقال يتنفذ عندو! هادي هي Stored XSS!</p>
+</div>
+<div class="box"><h3>🎯 الهدف</h3><p>هادا اللاب فيه <b>Stored XSS</b> في التعليقات. باش تحلو، حط تعليق ينادي <b style="color:#d32f2f">alert</b> كي واحد يشوف المقال.<br><b>المستوى:</b> APPRENTICE | <b>التصنيف:</b> Stored XSS into HTML context with nothing encoded</p></div>
+<div class="box">
+<h3>💬 Leave a comment</h3>
+<label>Name *</label><input id="name" placeholder="مثال: Isako">
+<label>Email *</label><input id="email" placeholder="مثال: isako@test.com">
+<label>Website</label><input id="website" placeholder="https://example.com">
+<label>Comment *</label><textarea id="comment" rows="3" placeholder="اكتب تعليقك هنا..."></textarea>
+<button class="btn" onclick="postComment()">📩 Post comment</button>
+<button class="btn" style="background:#333" onclick="clearComments()">🗑️ مسح التعليقات</button>
+<p>محاولاتك: <span id="tries">0</span></p>
+</div>
+<div class="box"><h3>💬 Comments (<span id="count">0</span>)</h3><div id="list"></div></div>
+<div class="protect"><h3>🛡️ كيفاش تحمي روحك؟</h3><p><b>كي مطور:</b> ما تحطش تعليق المستخدم مباشرة في HTML! استعمل <b>encode</b> - حول &lt; لـ &amp;lt; و &gt; لـ &amp;gt;.<br><b>كي مستخدم:</b> ماتضربش على روابط مشبوهة، و ماتدخلش في مواقع مشبوهة و انت connecté!</p></div>
+<div class="hint"><details><summary>💡 Hint 1</summary><p>جرب تحط تعليق عادي قبل، و شوف وين يبان.</p></details></div>
+<div class="hint"><details><summary>🔓 Solution - الحل</summary><p>دخل في Name أي اسم، Email أي ايميل، Website أي موقع، و في Comment:</p><code>&lt;script&gt;alert(1)&lt;/script&gt;</code><p>بعدها اضرب Post comment، و ارجع للـ Blog.</p></details></div>
+<div style="text-align:center;margin:15px"><a href="index.html" style="font-size:19px;font-weight:900">⬅️ ارجع للصفحة الرئيسية</a></div>
+<div style="text-align:center;color:#888;font-size:15px;font-weight:800;padding:10px">Isako School © 2026 - للتعلم فقط</div>
+</div>
+<script>document.cookie="session=IsakoSecret123; path=/";</script></body></html>

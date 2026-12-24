@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lab 0 - ابدا من هنا</title>
+<style>
+*{box-sizing:border-box}
+body{background:#f0f2f5;color:#111;font-family:Arial,Tahoma,sans-serif;margin:0}
+.navbar{background:#111;color:#fff;padding:12px 10px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;border-bottom:3px solid #ff2222}
+.logo{font-weight:900;font-size:20px}.logo span{color:#ff2222}
+.points{background:#00c853;color:#fff;padding:7px 12px;border-radius:20px;font-weight:900}
+.wrap{width:100%;padding:10px}
+.card{background:#fff;box-shadow:0 2px 10px #0002;border-radius:16px;padding:16px 14px;margin:12px 0}
+.card h2{font-size:24px;margin:6px 0}
+.card p{font-size:19px;font-weight:800;line-height:1.9;color:#222}
+code{background:#111;color:#00ff88;padding:2px 8px;border-radius:8px;direction:ltr;display:inline-block}
+input{width:100%;padding:14px;font-size:19px;border:2px solid #ddd;border-radius:12px;margin:8px 0}
+.btn{display:block;width:100%;text-align:center;background:#ff2222;color:#fff;padding:14px;border:none;border-radius:12px;font-weight:900;font-size:19px;margin-top:10px;cursor:pointer;text-decoration:none}
+.btn.green{background:#00c853}
+.opt{display:block;width:100%;text-align:right;background:#f0f2f5;padding:14px;border:2px solid #ddd;border-radius:12px;font-size:18px;font-weight:800;margin:8px 0;cursor:pointer}
+#msg{font-size:20px;font-weight:900;text-align:center;line-height:1.8}
+</style></head><body>
+<div class="navbar"><div class="logo">Isako<span>School</span></div><div class="points">⭐ <span id="pts">0</span></div></div>
+<div class="wrap">
+<a class="btn" href="index.html">⬅️ ارجع للصفحة الرئيسية</a>
+
+<div class="card"><h2>👋 مرحبا بيك</h2>
+<p>اذا عمرك ما سمعت بـ XSS، راك في البلاصة الصح. هنا نبداو من الصفر، بلا ما نفترضو بلي تعرف حاجة.</p></div>
+
+<div class="card"><h2>1️⃣ واش هو الموقع؟</h2>
+<p>المتصفح تاعك يقرا كود اسمو HTML ويحولو لصفحة تشوفها: عناوين، أزرار، خانات...</p></div>
+
+<div class="card"><h2>2️⃣ واش هو JavaScript؟</h2>
+<p>هو الكود اللي يخلي الصفحة تتفاعل: كي تضغط زر، كي تخرجلك رسالة، كي يتبدل حاجة بلا ما تعاود تحمل الصفحة.</p></div>
+
+<div class="card"><h2>3️⃣ واش معناها alert؟</h2>
+<p>هي رسالة صغيرة تخرج في المتصفح. في اللابات، الهدف تاعك هو تخليها تخرج بالكود تاعك انت.</p>
+<p>جرب بنفسك، اكتب اسمك:</p>
+<input id="name" placeholder="اكتب اسمك هنا">
+<button class="btn" onclick="alert('سلام '+document.getElementById('name').value+' 👋')">جرب alert</button></div>
+
+<div class="card"><h2>4️⃣ واش هو XSS؟</h2>
+<p>كي الموقع ياخذ كلامك ويعرضو في الصفحة بلا ما ينقيه، المتصفح يقدر يغلط ويحسب كلامك كود... وينفذو.</p>
+<p>مثلا تكتب: <code>&lt;script&gt;alert(1)&lt;/script&gt;</code></p>
+<p>الموقع يعرضها كيما هي، والمتصفح ينفذها. هادي هي الثغرة.</p></div>
+
+<div class="card"><h2>5️⃣ الهدف تاعك في كل Lab</h2>
+<p>تلقى بلاصة في الصفحة تقبل كلامك، وتخلي <code>alert(1)</code> تتنفذ. كل Lab عندو طريقة مختلفة، وكاين Hint والحل داخل اللاب اذا حصلت.</p></div>
+
+<div class="card"><h2>🧠 سؤال واحد برك</h2>
+<p>واش هو XSS؟</p>
+<button class="opt" onclick="quiz(0)">○ فيروس يدخل للتلفون</button>
+<button class="opt" onclick="quiz(1)">○ كود يتنفذ في متصفح الضحية</button>
+<button class="opt" onclick="quiz(0)">○ نوع تاع WiFi</button>
+<p id="msg"></p>
+<a class="btn green" href="lab1.html">راك واجد؟ ابدا Lab 1 🚀</a></div>
+
+</div>
+<script>
+async function loadPts(){
+  try{ let d=await (await fetch('/api/points')).json();
+    document.getElementById('pts').innerText=d.points;
+  }catch(e){}
+}
+loadPts();
+async function quiz(ok){
+  if(!ok){ document.getElementById('msg').innerHTML='❌ ماشي هادي، عاود اقرا رقم 4 وجرب مرة اخرى'; return; }
+  document.getElementById('msg').innerHTML='✅ صح! فهمت الفكرة. +50 ⭐';
+  try{
+    let tk=await (await fetch('/api/token?lab=0')).json();
+    await fetch('/api/solve',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({lab:0,token:tk.token})});
+    loadPts();
+  }catch(e){}
+}
+</script>
+</body></html>

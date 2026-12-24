@@ -1,0 +1,65 @@
+<!DOCTYPE html><html dir="rtl" lang="ar"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lab 5 - DOM XSS jQuery href</title>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<style>
+*{box-sizing:border-box}body{background:#f0f2f5;color:#111;font-family:Arial,Tahoma,sans-serif;margin:0}
+.navbar{background:#111;color:#fff;padding:14px 15px;display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid #ff2222;position:sticky;top:0}
+.logo{font-weight:900;font-size:22px}.logo span{color:#ff2222}.logo a{color:#fff;text-decoration:none}
+.points{background:#00c853;padding:8px 16px;border-radius:20px;font-weight:900}
+.wrap{max-width:700px;margin:0 auto;padding:15px}
+.card{background:#fff;box-shadow:0 2px 10px #0002;border-radius:16px;padding:20px;margin:15px 0}
+.badge{background:#00c853;color:#fff;padding:5px 12px;border-radius:20px;font-weight:900;font-size:14px}
+h2{font-size:24px}p{font-size:19px;line-height:1.9;color:#222;font-weight:700}
+input,textarea{width:100%;padding:12px;margin:8px 0;border-radius:8px;border:1px solid #ddd;background:#fff;color:#000;font-size:16px}
+button{background:#ff2222;color:#fff;border:0;padding:12px 20px;border-radius:10px;font-weight:900;font-size:17px;cursor:pointer}
+a.back{display:inline-block;margin-top:18px;color:#ff5555;font-weight:900;font-size:18px}
+#debug{direction:ltr;text-align:left;background:#000;color:#0f0;padding:12px;border-radius:8px;margin-top:15px;word-break:break-all}
+code{direction:ltr;display:block;text-align:left;background:#000;color:#0f0;padding:12px;border-radius:8px;word-break:break-all;margin:10px 0}
+details{background:#fff8e1;border:1px solid #ffe082;color:#222;border-radius:12px;padding:14px;margin:12px 0;font-weight:800}
+summary{cursor:pointer;font-size:17px}
+#solvedBox{display:none;background:#064e2b;color:#fff;padding:16px;border-radius:12px;font-weight:900;text-align:center;margin:15px 0;line-height:1.8}
+.hero{background:linear-gradient(135deg,#111,#ff2222,#ff8800);color:#fff;border-radius:16px;padding:28px 20px;text-align:center;margin:12px 0}.hero h1{margin:0;font-size:26px;font-weight:900}.protect{background:#e8f5e9;border:2px solid #00c853;border-radius:16px;padding:16px;margin:15px 0}.protect h3{margin:0 0 8px;font-size:20px}.protect p{font-size:19px;font-weight:800;line-height:2;color:#222}</style></head><body>
+<div class="navbar"><div class="logo"><a href="index.html">🛡️ Isako <span>School</span></a></div><div class="points">⭐ <span id="ptsTop">0</span> نقطة</div></div>
+<div class="wrap">
+<div id="solvedBox"></div><div class="hero"><h1>🔍 DOM XSS في jQuery href</h1></div>
+<div class="card">
+<span class="badge">Lab 5 - DOM XSS | 🏆 250 نقطة</span>
+<h2>🔍 الدرس 5 - DOM XSS في jQuery href</h2>
+<p>هادي صفحة Feedback. فيها رابط <b>back</b> لتحت.</p>
+<p>🎯 <b>الهدف:</b> بدّل رابط back من الـ URL، وكي تكليكي عليه يخرج <b>alert(document.cookie)</b></p>
+<input placeholder="الاسم">
+<textarea placeholder="اكتب رأيك هنا"></textarea>
+<button>ابعت Feedback</button>
+<br>
+<a class="back" id="backLink" href="/">⬅️ back</a>
+<div id="debug">href = /</div>
+</div>
+<div class="protect"><h3>🛡️ كيفاش تحمي روحك؟</h3><p>كي مطور: ماتحطش بيانات المستخدم في <b>href</b> بلا ما تتحقق منها! اسمح غير بـ <b>https://</b> و <b>/</b>، وارفض <b>javascript:</b> كامل.<br>الفرق: href يقدر ينفذ كود، ماشي غير يبدل الصفحة!</p></div><details><summary>💡 Hint 1 - منين يجي رابط back؟</summary>
+<p>شوف الـ URL الفوق. الموقع يقرا قيمة من <b>location.search</b> ويحطها في href باستعمال jQuery:</p>
+<code>$('#backLink').attr('href', returnPath)</code>
+<p>اسم القيمة هو <b>returnPath</b></p>
+</details>
+<details><summary>💡 Hint 2 - واش نحط في href؟</summary>
+<p>الرابط ماشي لازم يبدا بـ http. المتصفح يقدر ينفذ JavaScript من href اذا بدا بـ:</p>
+<code>javascript:</code>
+</details>
+<details><summary>🔓 Solution - الحل</summary>
+<p>زيد هادا في آخر الـ URL، من بعد اضغط Enter، ومن بعد كليكي على back:</p>
+<code>?returnPath=javascript:alert(document.cookie)</code>
+</details>
+</div>
+<script>
+const params=new URLSearchParams(window.location.search);
+let returnPath=params.get('returnPath');
+if(returnPath){
+  $('#backLink').attr('href',returnPath);
+  document.getElementById('debug').textContent='href = '+returnPath;
+  document.getElementById('backLink').addEventListener('click',function(){
+    if(returnPath.trim().toLowerCase().startsWith('javascript:') && returnPath.includes('alert(document.cookie)')){
+      (async()=>{let tk=await(await fetch('/api/token?lab=5')).json();await fetch('/api/solve',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({lab:5,token:tk.token})});setTimeout(()=>location.href='index.html',800);})();
+    }
+  });
+}
+(async()=>{try{let s=await(await fetch('/api/points')).json();let pts={1:100,2:150,3:200,4:250,5:250,6:300};let p=0;s.solved.forEach(i=>p+=pts[i]||0);document.getElementById('ptsTop').innerText=p;if(s.solved.includes(5)){let b=document.getElementById('solvedBox');b.style.display='block';b.innerHTML='✅ حليتها من قبل! +250 نقطة<br><a href="index.html" style="color:#00ff00">⬅️ ارجع للصفحة الرئيسية</a>';}}catch(e){}})();
+</script>
+<script>document.cookie="session=IsakoSecret123; path=/";</script></body></html>

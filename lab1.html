@@ -1,0 +1,46 @@
+<html dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lab 1 - Reflected XSS | Isako School</title>
+<style>
+*{box-sizing:border-box}body{background:#f0f2f5;color:#111;font-family:Arial,Tahoma,sans-serif;margin:0;padding:0}
+.navbar{background:#111;color:#fff;border-bottom:3px solid #ff2222;padding:14px 15px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
+.logo{font-weight:900;font-size:22px}.logo span{color:#ff2222}
+.points{background:#00c853;color:#fff;padding:8px 16px;border-radius:20px;font-size:17px;font-weight:900}
+.wrap{max-width:700px;margin:0 auto;padding:12px}
+.cover{height:180px;border-radius:16px;background:linear-gradient(135deg,#111,#ff2222,#ff8800);display:flex;align-items:flex-end;padding:16px;color:#fff}
+.cover h1{margin:0;font-size:26px;font-weight:900;text-shadow:0 2px 8px #000}
+.box{background:#fff;border-radius:16px;padding:18px;margin:12px 0;box-shadow:0 2px 10px #0002}
+.box h3{font-size:23px;font-weight:900;margin:8px 0}.box p{font-size:20px;font-weight:800;line-height:2;color:#222}
+input{width:100%;padding:13px;border-radius:10px;border:2px solid #ddd;background:#f9f9f9;color:#111;font-size:18px;font-weight:800;margin:7px 0;font-family:Arial}
+input:focus{border-color:#ff2222;outline:none;background:#fff}
+label{font-size:18px;font-weight:900}
+.btn{display:block;width:100%;background:#ff2222;color:#fff;padding:14px;border:none;border-radius:12px;font-weight:900;font-size:19px;cursor:pointer;margin-top:8px}
+.result{background:#f9f9f9;border:1px solid #eee;border-radius:14px;padding:13px;margin:10px 0;font-size:19px;font-weight:800;word-break:break-all}
+.hint{background:#fffbe6;border:1px dashed #e6a800;border-radius:12px;padding:13px;margin:12px 0}
+.hint summary{font-size:19px;font-weight:900;cursor:pointer;color:#b88600}.hint p{font-size:19px;font-weight:800;line-height:2}
+code{background:#000;color:#00ff00;padding:6px 10px;border-radius:6px;font-size:17px;word-break:break-all;direction:ltr;unicode-bidi:embed}
+.solved{background:#003d1a;color:#fff;border:2px solid #00c853;border-radius:16px;padding:16px;text-align:center;font-size:21px;font-weight:900;display:none;margin:12px 0}
+.protect{background:#e8f5e9;border:2px solid #00c853;border-radius:16px;padding:16px;margin:12px 0}
+.protect h3{color:#006400;font-size:22px;font-weight:900;margin:0}.protect p{font-size:19px;font-weight:800;line-height:2;color:#222}
+.meta{color:#777;font-size:15px;font-weight:800;line-height:2}
+a{color:#6a1b9a;font-weight:900}
+</style>
+<script>
+var oldAlert=window.alert;
+window.alert=function(msg){oldAlert(msg);var b=document.getElementById('solvedBox');b.style.display='block';b.innerHTML='✅ حليتها يا بطل! +100 نقطة 🔥<br><a href="index.html" style="color:#00ff00">⬅️ ارجع للصفحة الرئيسية</a>';(async()=>{try{let tk=await(await fetch('/api/token?lab=1')).json();await fetch('/api/solve',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({lab:1,token:tk.token})});let d=await(await fetch('/api/points')).json();document.getElementById('ptsTop').innerText=d.points||0;}catch(e){}})();};
+window.onload=async function(){let sv=[],p=0;try{let d=await(await fetch('/api/points')).json();sv=d.solved||[];p=d.points||0;}catch(e){}document.getElementById('ptsTop').innerText=p;if(sv.includes(1)){var b=document.getElementById('solvedBox');b.style.display='block';b.innerHTML='✅ حليتها من قبل! +100 نقطة<br><a href="index.html" style="color:#00ff00">⬅️ ارجع للصفحة الرئيسية</a>';}var q=new URLSearchParams(location.search).get('search');if(q)document.getElementById('s').value=q;};
+</script></head><body>
+<div class="navbar"><div class="logo">Isako <span>School</span> 🛡️</div><div class="points">⭐ <span id="ptsTop">0</span> نقطة</div></div>
+<div class="wrap">
+<div class="cover"><h1>الدرس 1 - Reflected XSS 🔍</h1></div>
+<div id="solvedBox" class="solved"></div>
+<div class="box"><h3>🎯 الهدف</h3><p>هادا اللاب فيه <span dir="ltr">Reflected XSS</span> في خانة البحث. باش تحلو، حط كود ينادي <span style="color:#ff2222">alert</span> كي واحد يبحث.</p><p class="meta">المستوى: APPRENTICE | التصنيف: Reflected XSS into HTML context with nothing encoded</p></div>
+<div class="box"><h3>🔍 Search</h3><form method="GET" autocomplete="off"><label>Search *</label><input id="s" name="search" placeholder="اكتب هنا واش تحوس..." autocomplete="off"><button class="btn" type="submit">Search 🔍</button></form>
+<div class="result"><script>var q2=new URLSearchParams(location.search).get('search');if(q2){document.write("بحثت على: "+q2);}else{document.write("النتيجة راح تبان هنا...");}</script></div></div>
+<div class="protect"><h3>🛡️ كيفاش تحمي روحك؟</h3><p>كي مطور: ما تحطش واش دخل المستخدم مباشرة في HTML! استعمل encode قبل ما تعرضو في الصفحة.<br>كي مستخدم: ما تضغطش على روابط مشبوهة، و ما تدخلش في مواقع مشبوهة و انت connecté!</p></div>
+<details class="hint"><summary>💡 Hint 1</summary><p>الثغرة في خانة البحث. الموقع يعاود يكتب واش كتبت بلا ما يحميه.</p></details>
+<details class="hint"><summary>💡 Hint 2</summary><p>جرب تكتب تاغ script فيه alert. الموقع راح ينفذو كيما كود.</p></details>
+<details class="hint"><summary>🔓 الحل - Solution</summary><p dir="ltr"><code>&lt;script&gt;alert(1)&lt;/script&gt;</code></p></details>
+<p style="text-align:center"><a href="index.html">⬅️ ارجع للصفحة الرئيسية</a></p>
+<p style="text-align:center;color:#777;font-weight:800">Isako School © 2026 - للتعلم فقط</p>
+</div>
+<script>document.cookie="session=IsakoSecret123; path=/";</script>
+</body></html>
