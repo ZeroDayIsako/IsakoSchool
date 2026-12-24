@@ -27,16 +27,16 @@ html,body{overflow-x:hidden;width:100%}body{background:#f0f2f5;color:#111;font-f
 </style>
 <script>
 let SERVER_SOLVED=[]; function getSolved(){ return SERVER_SOLVED; }
-function getPts(){ var p=0; var pts={0:50,1:100,2:150,3:200,4:250,5:250,6:300,7:300,8:300}; getSolved().forEach(i=>p+=pts[i]); return p; }
+function getPts(){ var p=0; var pts={0:50,1:100,2:150,3:200,4:250,5:250,6:300,7:300,8:300,9:350}; getSolved().forEach(i=>p+=pts[i]); return p; }
 async function render(){ try{ let r=await fetch('/api/points'); let d=await r.json(); SERVER_SOLVED=d.solved||[]; }catch(e){} 
   var s=getSolved(); var pts=getPts();
   document.getElementById('ptsTop').innerText=pts;
   document.getElementById('ptsStat').innerText=pts;
   document.getElementById('solvedStat').innerText=s.length;
-  document.getElementById('progText').innerText='تقدمك: '+Math.round(s.length/9*100)+'% - '+s.length+'/9 لاب';
-  document.getElementById('bar').style.width=Math.round(s.length/9*100)+'%';
-  document.getElementById('bar').innerText=Math.round(s.length/9*100)+'%';
-  for(var i=0;i<=8;i++){
+  document.getElementById('progText').innerText='تقدمك: '+Math.round(s.length/10*100)+'% - '+s.length+'/10 لاب';
+  document.getElementById('bar').style.width=Math.round(s.length/10*100)+'%';
+  document.getElementById('bar').innerText=Math.round(s.length/10*100)+'%';
+  for(var i=0;i<=9;i++){
     var b=document.getElementById('btn'+i); var st=document.getElementById('status'+i);
     if(s.includes(i)){ b.innerText='✅ تم الحل - ادخل مجددا'; b.classList.add('done'); if(st) st.innerText='مفتوح - ✅ تم الحل'; }
     else {
@@ -58,10 +58,10 @@ window.onload=render;
 <div class="stats">
 <div class="stat"><b id="ptsStat">0</b><span>⭐ نقاطك</span></div>
 <div class="stat"><b id="solvedStat">0</b><span>✅ لابات محلولة</span></div>
-<div class="stat"><b>9</b><span>📚 مجموع اللابات</span></div>
+<div class="stat"><b>10</b><span>📚 مجموع اللابات</span></div>
 </div>
 <div class="progress"><div class="bar" id="bar" style="width:0%">0%</div></div>
-<p style="text-align:center;font-weight:900" id="progText">تقدمك: 0% - 0/6 لاب</p>
+<p style="text-align:center;font-weight:900" id="progText">تقدمك: 0% - 0/10 لاب</p>
 
 <div class="card"><div style="display:flex;justify-content:space-between"><span class="badge">Lab 0 - البداية ✅ | 🏆 50 نقطة</span><span style="font-size:30px">👋</span></div><h3>الدرس 0 - ابدا من هنا</h3><p>ماتعرف والو على XSS؟ هنا نشرحولك من الصفر: واش هو الموقع، واش هو JavaScript، وعلاش alert مهمة. شرح قصير + تجربة + سؤال واحد.</p><p>المستوى: صفر معرفة | التصنيف: مقدمة</p><p id="status0" style="color:#00ff00;font-weight:900">مفتوح - ابدأ</p><a href="lab0.html" class="btn" id="btn0">▶️ ابدأ اللاب 0</a></div>
 <div class="card"><div style="display:flex;justify-content:space-between"><span class="badge">Lab 1 - XSS ✅ | 🏆 100 نقطة</span><span style="font-size:30px">🔍</span></div><h3>الدرس 1 - Reflected XSS</h3><p>خانة بحث غير محمية. دخل كود JavaScript و خرج (1)alert.</p><p>المستوى: مبتدئ | التصنيف: XSS</p><p id="status1" style="color:#00ff00;font-weight:900">مفتوح - ابدأ</p><a href="lab1.html" class="btn" id="btn1">▶️ ابدأ اللاب 1</a></div>
@@ -115,6 +115,17 @@ window.onload=render;
 <p style="text-align:right; font-size:19px; font-weight:800;">المستوى: APPRENTICE | التصنيف: Stored XSS</p>
 <p id="status8" style="text-align:right; color:#00c853; font-size:17px; font-weight:900;">مفتوح - ابدأ</p>
 <a href="lab8.html" id="btn8" class="btn" style="display:block; color:#fff; text-align:center; padding:12px; border-radius:8px; font-weight:bold; text-decoration:none;">▶️ ابدأ اللاب 8</a> </div>
+<div class="lab-card" style="background:#fff; box-shadow:0 2px 10px #0002; border-radius:16px; padding:18px; margin:15px 0;">
+<div style="display:flex; justify-content:space-between; align-items:center;">
+<span style="background:#00c853; color:#fff; padding:5px 12px; border-radius:20px; font-weight:bold; font-size:13px;">Lab 9 - XSS | 🏆 350 نقطة</span>
+<span>🧵</span>
+</div>
+<h3 style="text-align:right; margin:12px 0;">الدرس 9 - XSS داخل JavaScript String</h3>
+<p style="text-align:right; color:#222; font-size:19px; font-weight:800; line-height:1.9;">الأقواس محمية، بصح علامة ' تاع النص ماشي محمية</p>
+<p style="text-align:right; font-size:19px; font-weight:800;">المستوى: APPRENTICE | التصنيف: Reflected XSS</p>
+<p id="status9" style="text-align:right; color:#00c853; font-size:17px; font-weight:900;">مفتوح - ابدأ</p>
+<a href="lab9.html" id="btn9" class="btn" style="display:block; color:#fff; text-align:center; padding:12px; border-radius:8px; font-weight:bold; text-decoration:none;">▶️ ابدأ اللاب 9</a>
+</div>
 <div style="text-align:center;color:#888;font-size:15px;font-weight:800;padding:10px">Isako School © 2026 💚 - تعلم، جرب، احمي</div>
 </div>
 <div class="restart"><p style="font-weight:900">⚠️ تصفير كلش -</p><button onclick="restartAll()">تصفير</button></div>

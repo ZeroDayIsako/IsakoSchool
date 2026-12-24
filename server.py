@@ -3,7 +3,7 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 from urllib.parse import urlparse, parse_qs
 
 # كي تزيد لاب جديد، زيدو هنا برك
-POINTS={0:50,1:100,2:150,3:200,4:250,5:250,6:300,7:300,8:300}
+POINTS={0:50,1:100,2:150,3:200,4:250,5:250,6:300,7:300,8:300,9:350}
 FILE='points.json'
 
 def load():

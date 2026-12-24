@@ -1,0 +1,60 @@
+<html dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+*{box-sizing:border-box}body{background:#f0f2f5;color:#111;font-family:Arial,Tahoma,sans-serif;margin:0}
+.navbar{background:#111;color:#fff;border-bottom:3px solid #ff2222;padding:14px 15px;display:flex;justify-content:space-between;position:sticky;top:0}
+.logo{font-weight:900;font-size:22px}.logo span{color:#ff2222}
+.points{background:#00c853;color:#fff;padding:8px 16px;border-radius:20px;font-weight:900}
+.wrap{max-width:700px;margin:0 auto;padding:12px}
+.cover{height:180px;border-radius:16px;background:linear-gradient(135deg,#111,#ff2222,#ff8800);display:flex;align-items:flex-end;padding:16px;color:#fff}
+.cover h1{margin:0;font-size:26px;font-weight:900}
+.box{background:#fff;border-radius:16px;padding:18px;margin:12px 0;box-shadow:0 2px 10px #0002}
+.box p{font-size:20px;font-weight:800;line-height:2}
+input{width:100%;padding:13px;border-radius:10px;border:2px solid #ddd;font-size:18px;font-weight:800}
+.btn{display:block;width:100%;background:#ff2222;color:#fff;padding:14px;border:none;border-radius:12px;font-weight:900;font-size:19px;margin-top:8px}
+.hint{background:#fffbe6;border:1px dashed #e6a800;border-radius:12px;padding:13px;margin:12px 0}
+.hint summary{font-size:19px;font-weight:900;cursor:pointer}
+.hint p{font-size:19px;font-weight:800;line-height:2}
+code{direction:ltr;display:inline-block;background:#000;color:#00ff00;padding:6px 10px;border-radius:6px}
+.solved{background:#003d1a;color:#fff;border:2px solid #00c853;border-radius:16px;padding:16px;text-align:center;font-size:21px;font-weight:900;display:none;margin:12px 0}
+.protect{background:#e8f5e9;border:2px solid #00c853;border-radius:16px;padding:16px;margin:12px 0}
+.protect p{font-size:19px;font-weight:800;line-height:2}
+</style>
+<script>
+let solved=false;let oldAlert=window.alert;
+window.alert=function(x){oldAlert(x);solve();};
+async function solve(){if(solved)return;solved=true;let tk=await(await fetch('/api/token?lab=9')).json();let r=await(await fetch('/api/solve',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({lab:9,token:tk.token})})).json();if(r.ok){document.getElementById('ptsTop').innerText=r.points;let b=document.getElementById('solvedBox');b.style.display='block';b.innerHTML='✅ حليتها! +350 نقطة<br><a href="index.html" style="color:#00ff00">⬅️ ارجع للصفحة الرئيسية</a>';}}
+function enc(s){return String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');}
+window.onload=function(){
+(async()=>{try{let s=await(await fetch('/api/points')).json();let pts={0:50,1:100,2:150,3:200,4:250,5:250,6:300,7:300,8:300,9:350};let p=0;s.solved.forEach(i=>p+=pts[i]||0);document.getElementById('ptsTop').innerText=p;if(s.solved.includes(9)){solved=true;let b=document.getElementById('solvedBox');b.style.display='block';b.innerHTML='✅ حليتها من قبل! +350 نقطة<br><a href="index.html" style="color:#00ff00">⬅️ ارجع للصفحة الرئيسية</a>';}}catch(e){}})();
+document.getElementById('tries').innerText=localStorage.getItem('tries9')||'0';
+let q=new URLSearchParams(location.search).get('q')||'';
+if(q){
+let tries=parseInt(localStorage.getItem('tries9')||'0')+1;
+localStorage.setItem('tries9',tries);
+document.getElementById('tries').innerText=tries;
+document.getElementById('searchInput').value=q;
+let sc=document.createElement('script');
+sc.textContent="var searchTerms = '"+enc(q)+"';document.getElementById('result').innerText='بحثت على: '+searchTerms;";
+document.body.appendChild(sc);
+}
+};
+</script>
+<script src="points.js"></script></head>
+<body>
+<div class="navbar"><div class="logo">🛡️ Isako <span>School</span></div><div class="points">⭐ <span id="ptsTop">0</span> نقطة</div></div>
+<div class="wrap">
+<div id="solvedBox" class="solved"></div>
+<div class="cover"><h1>🧵 XSS داخل JavaScript String</h1></div>
+<div class="box"><h3>🎯 الهدف</h3><p>هادا اللاب فيه <b>Reflected XSS</b> في تتبع البحث. واش تبحث عليه يتحط داخل نص JavaScript.<br>الموقع يحمي <b>&lt; &gt;</b> ويبدلهم، بصح ما يحميش علامة <b>'</b> تاع النص!<br>اخرج من النص ونادي <b style="color:#d32f2f">alert</b>.<br><b>المستوى:</b> APPRENTICE | <b>التصنيف:</b> Reflected XSS</p></div>
+<div class="box"><h3>🔍 ابحث</h3>
+<form method="GET"><input id="searchInput" name="q" placeholder="اكتب واش راك تحوس..."><button class="btn">ابحث</button></form>
+<p id="result"></p><p>محاولاتك: <span id="tries">0</span></p></div>
+<div class="protect"><h3>🛡️ كيفاش تحمي روحك؟</h3><p><b>كي مطور:</b> ما تحطش كلام المستخدم داخل نص JavaScript بيدك. استعمل JSON.stringify ولا حطو في HTML واقراه بـ textContent.<br><b>الفرق:</b> حماية &lt; &gt; تحمي HTML، بصح داخل JavaScript الخطر هو ' اللي تسكر النص!</p></div>
+<div class="hint"><details><summary>💡 Hint 1</summary><p>ابحث على كلمة عشوائية، وشوف وين تتعاود. راهي داخل var searchTerms = '...' في JavaScript.</p></details></div>
+<div class="hint"><details><summary>💡 Hint 2</summary><p>الوسوم محمية، ما تحتاجش &lt;script&gt;. سكر النص بـ '، ومن بعد اربط alert بـ -، ومن بعد افتح نص جديد.</p></details></div>
+<div class="hint"><details><summary>🔓 Solution - الحل</summary><p>اكتب في البحث:</p><code>'-alert(1)-'</code></details></div>
+<div style="text-align:center;margin:15px"><a href="index.html" style="font-size:19px;font-weight:900">⬅️ ارجع للصفحة الرئيسية</a></div>
+<div style="text-align:center;color:#888;font-size:15px;font-weight:800;padding:10px">Isako School © 2026 - للتعلم فقط</div>
+</div>
+<script>document.cookie="session=IsakoSecret123; path=/";</script>
+</body></html>
