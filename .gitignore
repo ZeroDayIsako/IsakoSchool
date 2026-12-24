@@ -3,3 +3,4 @@ __pycache__/
 points.json
 server.log
 fix5.html
+*.bak*
