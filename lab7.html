@@ -1,0 +1,70 @@
+<html dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+*{box-sizing:border-box}
+body{background:#f0f2f5;color:#111;font-family:Arial,Tahoma,sans-serif;margin:0;padding:0}
+.navbar{background:#111;color:#fff;border-bottom:3px solid #ff2222;padding:14px 15px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
+.logo{font-weight:900;font-size:22px}
+.logo span{color:#ff2222}
+.points{background:#00c853;color:#fff;padding:8px 16px;border-radius:20px;font-size:17px;font-weight:900}
+.wrap{max-width:700px;margin:0 auto;padding:12px}
+.cover{height:180px;border-radius:16px;background:linear-gradient(135deg,#111,#ff2222,#ff8800);display:flex;align-items:flex-end;padding:16px;color:#fff}
+.cover h1{margin:0;font-size:26px;font-weight:900;text-shadow:0 2px 8px #000}
+.box{background:#fff;border-radius:16px;padding:18px;margin:12px 0;box-shadow:0 2px 10px #0002}
+.box h3{font-size:23px;font-weight:900;margin:8px 0}
+.box p{font-size:20px;font-weight:800;line-height:2;color:#222}
+input{width:100%;padding:13px;border-radius:10px;border:2px solid #ddd;background:#f9f9f9;color:#111;font-size:18px;font-weight:800;margin:7px 0;font-family:Arial}
+input:focus{border-color:#ff2222;outline:none;background:#fff}
+.btn{display:block;width:100%;background:#ff2222;color:#fff;padding:14px;border:none;border-radius:12px;font-weight:900;font-size:19px;cursor:pointer;margin-top:8px}
+.btn:active{transform:scale(.98)}
+.blog-card{background:#f9f9f9;border:1px solid #eee;border-radius:14px;padding:14px;margin:10px 0}
+.blog-card h4{margin:0;font-size:20px;font-weight:900}
+.blog-card p{font-size:18px;color:#555}
+.hint{background:#fffbe6;border:1px dashed #e6a800;border-radius:12px;padding:13px;margin:12px 0}
+.hint summary{font-size:19px;font-weight:900;cursor:pointer;color:#b88600}
+.hint p{font-size:19px;font-weight:800;line-height:2}
+code{direction:ltr;unicode-bidi:embed;display:inline-block;background:#000;color:#00ff00;padding:6px 10px;border-radius:6px;font-size:17px;word-break:break-all}
+.solved{background:#003d1a;color:#fff;border:2px solid #00c853;border-radius:16px;padding:16px;text-align:center;font-size:21px;font-weight:900;display:none}
+.protect{background:#e8f5e9;border:2px solid #00c853;border-radius:16px;padding:16px;margin:12px 0}
+.protect h3{color:#006400;font-size:22px;font-weight:900;margin:0}
+.protect p{font-size:19px;font-weight:800;line-height:2;color:#222}
+</style>
+<script>
+let solved=false;
+let oldAlert=window.alert;
+window.alert=function(x){oldAlert(x);solve();};
+async function solve(){if(solved)return;solved=true;let tk=await(await fetch('/api/token?lab=7')).json();let r=await(await fetch('/api/solve',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({lab:7,token:tk.token})})).json();if(r.ok){document.getElementById('ptsTop').innerText=r.points;let b=document.getElementById('solvedBox');b.style.display='block';b.innerHTML='✅ حليتها! +300 نقطة<br><a href="index.html" style="color:#00ff00">⬅️ ارجع للصفحة الرئيسية</a>';}}
+function doSearch(){
+var q=document.getElementById('q').value;
+var safe=q.replaceAll('<','&lt;').replaceAll('>','&gt;');
+document.getElementById('result').innerHTML='<div class="blog-card"><h4>🔍 نتيجة البحث:</h4><input style="width:55%;cursor:pointer" value="'+safe+'" readonly><p>👆 امس خانة النتيجة بصبعك</p><code>&lt;input value="'+safe+'"&gt;</code></div>';
+}
+window.onload=function(){
+(async()=>{try{let s=await(await fetch('/api/points')).json();let pts={0:50,1:100,2:150,3:200,4:250,5:250,6:300,7:300};let p=0;s.solved.forEach(i=>p+=pts[i]||0);document.getElementById('ptsTop').innerText=p;if(s.solved.includes(7)){solved=true;let b=document.getElementById('solvedBox');b.style.display='block';b.innerHTML='✅ حليتها من قبل! +300 نقطة<br><a href="index.html" style="color:#00ff00">⬅️ ارجع للصفحة الرئيسية</a>';}}catch(e){}})();
+var params=new URLSearchParams(location.search);
+var q=params.get('search');
+if(q){
+document.getElementById('q').value=q;
+var safe=q.replaceAll('<','&lt;').replaceAll('>','&gt;');
+document.getElementById('result').innerHTML='<div class="blog-card"><h4>🔍 نتيجة البحث:</h4><input style="width:55%;cursor:pointer" value="'+safe+'" readonly><p>👆 امس خانة النتيجة بصبعك</p><code>&lt;input value="'+safe+'"&gt;</code></div>';
+}else{
+document.getElementById('result').innerHTML='<p style="text-align:center;color:#888">اكتب حاجة و اضرب Search... 💬</p>';
+}
+};
+</script>
+<script src="points.js"></script></head>
+<body>
+<div class="navbar"><div class="logo">🛡️ Isako <span>School</span></div><div class="points">⭐ <span id="ptsTop">0</span> نقطة</div></div>
+<div class="wrap">
+<div id="solvedBox" class="solved"></div>
+<div class="cover"><h1>🔍 XSS داخل خانة البحث</h1></div>
+<div class="box"><h3>🎯 الهدف</h3><p>هادا اللاب فيه <b>Reflected XSS</b> داخل خانة البحث. واش تكتبو يروح في الرابط ويرجع يتحط داخل <b style="color:#d32f2f">value="..."</b><br>الموقع يحمي الأقواس <b>&lt;</b> و <b>&gt;</b>، بصح نسى علامة التنصيص <b>"</b><br><b>المستوى:</b> APPRENTICE | <b>التصنيف:</b> Reflected XSS in attribute value</p></div>
+<div class="box"><h3>🔍 Search</h3><input id="q" placeholder="اكتب واش تحوس... مثال: XSS" onkeydown="if(event.key==='Enter') doSearch()"><button class="btn" onclick="doSearch()">🔍 Search</button></div>
+<div class="box"><h3>📄 النتيجة</h3><div id="result"></div></div>
+<div class="protect"><h3>🛡️ كيفاش تحمي روحك؟</h3><p><b>كي مطور:</b> كي تحط بيانات المستخدم داخل value="..." لازم تحمي علامة التنصيص ثاني، ماشي غير الأقواس!<br><b>الفرق:</b> الأقواس تصنع وسوم جديدة، والتنصيص يخرجك من الخاصية ويزيد خاصية جديدة كيما onclick!</p></div>
+<div class="hint"><details><summary>💡 Hint 1</summary><p>جرب تكتب كلمة عادية قبل، وشوف الصندوق الأسود في النتيجة. كلامك وين راه محطوط؟</p></details></div>
+<div class="hint"><details><summary>💡 Hint 2</summary><p>كلامك محبوس بين زوج علامات تنصيص. واش يصرا إذا بديت بعلامة تنصيص وحدة؟</p></details></div>
+<div class="hint"><details><summary>🔓 Solution - الحل</summary><p>اكتب في Search:</p><code>" onclick="alert(1)</code><p>واضرب Search، ومن بعد امس خانة النتيجة بصبعك 👆 راك سكرت value وزدت onclick جديد!</p></details></div>
+<div style="text-align:center;margin:15px"><a href="index.html" style="font-size:19px;font-weight:900">⬅️ ارجع للصفحة الرئيسية</a></div>
+<div style="text-align:center;color:#888;font-size:15px;font-weight:800;padding:10px">Isako School © 2026 - للتعلم فقط</div>
+</div>
+</body></html>

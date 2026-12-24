@@ -27,15 +27,15 @@ html,body{overflow-x:hidden;width:100%}body{background:#f0f2f5;color:#111;font-f
 </style>
 <script>
 let SERVER_SOLVED=[]; function getSolved(){ return SERVER_SOLVED; }
-function getPts(){ var p=0; var pts={0:50,1:100,2:150,3:200,4:250,5:250,6:300}; getSolved().forEach(i=>p+=pts[i]); return p; }
+function getPts(){ var p=0; var pts={0:50,1:100,2:150,3:200,4:250,5:250,6:300,7:300}; getSolved().forEach(i=>p+=pts[i]); return p; }
 async function render(){ try{ let r=await fetch('/api/points'); let d=await r.json(); SERVER_SOLVED=d.solved||[]; }catch(e){} 
   var s=getSolved(); var pts=getPts();
   document.getElementById('ptsTop').innerText=pts;
   document.getElementById('ptsStat').innerText=pts;
   document.getElementById('solvedStat').innerText=s.length;
-  document.getElementById('progText').innerText='تقدمك: '+Math.round(s.length/7*100)+'% - '+s.length+'/7 لاب';
-  document.getElementById('bar').style.width=Math.round(s.length/7*100)+'%';
-  document.getElementById('bar').innerText=Math.round(s.length/7*100)+'%';
+  document.getElementById('progText').innerText='تقدمك: '+Math.round(s.length/8*100)+'% - '+s.length+'/8 لاب';
+  document.getElementById('bar').style.width=Math.round(s.length/8*100)+'%';
+  document.getElementById('bar').innerText=Math.round(s.length/8*100)+'%';
   for(var i=0;i<=6;i++){
     var b=document.getElementById('btn'+i); var st=document.getElementById('status'+i);
     if(s.includes(i)){ b.innerText='✅ تم الحل - ادخل مجددا'; b.classList.add('done'); if(st) st.innerText='مفتوح - ✅ تم الحل'; }
@@ -58,7 +58,7 @@ window.onload=render;
 <div class="stats">
 <div class="stat"><b id="ptsStat">0</b><span>⭐ نقاطك</span></div>
 <div class="stat"><b id="solvedStat">0</b><span>✅ لابات محلولة</span></div>
-<div class="stat"><b>7</b><span>📚 مجموع اللابات</span></div>
+<div class="stat"><b>8</b><span>📚 مجموع اللابات</span></div>
 </div>
 <div class="progress"><div class="bar" id="bar" style="width:0%">0%</div></div>
 <p style="text-align:center;font-weight:900" id="progText">تقدمك: 0% - 0/6 لاب</p>
@@ -95,6 +95,17 @@ window.onload=render;
 <p style="text-align:right; font-size:19px; font-weight:800;">المستوى: APPRENTICE | التصنيف: DOM XSS</p>
 <p id="status6" style="text-align:right; color:#00c853; font-size:17px; font-weight:900;">مفتوح - ابدأ</p>
 <a href="lab6.html" id="btn6" class="btn" style="display:block; color:#fff; text-align:center; padding:12px; border-radius:8px; font-weight:bold; text-decoration:none;">▶️ ابدأ اللاب 6</a>
+</div>
+<div class="lab-card" style="background:#fff; box-shadow:0 2px 10px #0002; border-radius:16px; padding:18px; margin:15px 0;">
+<div style="display:flex; justify-content:space-between; align-items:center;">
+<span style="background:#00c853; color:#fff; padding:5px 12px; border-radius:20px; font-weight:bold; font-size:13px;">Lab 7 - XSS | 🏆 300 نقطة</span>
+<span>🎯</span>
+</div>
+<h3 style="text-align:right; margin:12px 0;">الدرس 7 - XSS داخل خانة البحث</h3>
+<p style="text-align:right; color:#222; font-size:19px; font-weight:800; line-height:1.9;">الأقواس محمية، بصح علامة التنصيص ماشي محمية</p>
+<p style="text-align:right; font-size:19px; font-weight:800;">المستوى: APPRENTICE | التصنيف: Reflected XSS</p>
+<p id="status7" style="text-align:right; color:#00c853; font-size:17px; font-weight:900;">مفتوح - ابدأ</p>
+<a href="lab7.html" id="btn7" class="btn" style="display:block; color:#fff; text-align:center; padding:12px; border-radius:8px; font-weight:bold; text-decoration:none;">▶️ ابدأ اللاب 7</a>
 </div>
 <div style="text-align:center;color:#888;font-size:15px;font-weight:800;padding:10px">Isako School © 2026 💚 - تعلم، جرب، احمي</div>
 </div>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lab 7</title>
+<style>
+  body { font-family: sans-serif; background:#111; color:#fff; text-align:center; padding:20px; }
+  input, button { padding:12px; font-size:16px; border-radius:8px; border:none; }
+  button { background:#00c853; color:#fff; cursor:pointer; }
+  #result { margin-top:25px; }
+  #success { display:none; background:#00c853; padding:15px; border-radius:10px; margin-top:20px; }
+  .en { direction:ltr; color:#aaa; font-size:14px; }
+</style>
+</head>
+<body>
+
+<h2>🧪 Lab 7</h2>
+<p class="en">Reflected XSS into Attribute with Angle Brackets HTML-Encoded</p>
+<h3>ثغرة XSS داخل خانة البحث</h3>
+
+<p>اكتب أي كلمة في خانة البحث، والموقع راح يعاود يكتبها لك.<br>
+الأقواس &lt; و &gt; محمية هنا، ما يخدموش.<br>
+بصح كاين حاجة أخرى نساو يحميوها... 👀</p>
+
+<p><b>🎯 المهمة:</b> خلي التنبيه يخرج، بلا ما تستعمل &lt; و &gt;</p>
+
+<input id="search" placeholder="اكتب هنا...">
+<button onclick="ابحث()">ابحث</button>
+
+<div id="result"></div>
+
+<div id="success">
+  🎉 صحيت! خرجت من خانة البحث وزدت كود من عندك.<br>
+  المشكل كان بلي علامة التنصيص " ما كانتش محمية.
+</div>
+
+<p>💡 تلميح: الكلمة تاعك راهي محطوطة داخل علامات تنصيص " "</p>
+
+<script>
+const التنبيه_الأصلي = window.alert;
+window.alert = function(رسالة) {
+  document.getElementById("success").style.display = "block";
+  التنبيه_الأصلي(رسالة);
+};
+
+function حماية(كلمة) {
+  return كلمة
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;");
+  // نساو علامة التنصيص " 😂
+}
+
+function ابحث() {
+  const كلمة = document.getElementById("search").value;
+  document.getElementById("result").innerHTML =
+    `<p>نتيجة البحث:</p><input value="${حماية(كلمة)}">`;
+}
+</script>
+
+</body>
+</html>
