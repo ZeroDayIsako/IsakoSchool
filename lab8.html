@@ -56,7 +56,7 @@ window.onload=function(){(async()=>{try{let s=await(await fetch('/api/points')).
 <div class="blog"><div class="author"><div class="avatar">I</div><div><b>Isako</b><small>24 Dec 2026 • 5 min قراءة • XSS Lab</small></div></div>
 <p>هادا مقال عن أمان المواقع. اقراه، وخلي تعليق من تحت. اسمك يبان كرابط، والرابط تاعو هو واش حطيت في Website!</p>
 <p>🔥 <b>تخيل:</b> واحد يحط رابط خبيث في Website... وكل واحد يضغط على اسمو يتنفذ عندو الكود!</p></div>
-<div class="box"><h3>🎯 الهدف</h3><p>هادا اللاب فيه <b>Stored XSS</b> في التعليقات. باش تحلو، حط تعليق ينادي <b style="color:#d32f2f">alert</b> كي واحد يضغط على اسم صاحب التعليق.<br>الموقع يحمي علامة التنصيص <b>"</b> ويبدلها، بصح ما يراقبش نوع الرابط!<br><b>المستوى:</b> APPRENTICE | <b>التصنيف:</b> Stored XSS into anchor href attribute with double quotes HTML-encoded</p></div>
+<div class="box"><h3>🎯 الهدف</h3><p>هادا اللاب فيه <b>Stored XSS</b> في التعليقات. باش تحلو، حط تعليق ينادي <b style="color:#d32f2f">alert</b> كي واحد يضغط على اسم صاحب التعليق.<br>الموقع يحمي <b>"</b> و <b>&lt; &gt;</b> و <b>&amp;</b> ويبدلهم، يعني ما تقدرش تخرج من href ولا تحط وسم جديد. بصح ما يراقبش نوع الرابط!<br><b>المستوى:</b> APPRENTICE | <b>التصنيف:</b> Stored XSS into anchor href attribute with double quotes HTML-encoded</p></div>
 <div class="box"><h3>💬 Leave a comment</h3>
 <label>Name *</label><input id="name" placeholder="مثال: Isako">
 <label>Email *</label><input id="email" placeholder="مثال: isako@test.com">
@@ -66,7 +66,7 @@ window.onload=function(){(async()=>{try{let s=await(await fetch('/api/points')).
 <button class="btn" style="background:#333" onclick="clearComments()">🗑️ مسح التعليقات</button>
 <p>محاولاتك: <span id="tries">0</span></p></div>
 <div class="box"><h3>💬 Comments (<span id="count">0</span>)</h3><div id="list"></div></div>
-<div class="protect"><h3>🛡️ كيفاش تحمي روحك؟</h3><p><b>كي مطور:</b> كي تحط رابط المستخدم في href، راقب نوع الرابط وخلي غير http و https. حماية التنصيص وحدها ما تكفيش!<br><b>الفرق:</b> التنصيص يخرجك من الخاصية، بصح javascript: يخدم داخل href بلا ما تخرج منو!</p></div>
+<div class="protect"><h3>🛡️ كيفاش تحمي روحك؟</h3><p><b>كي مطور:</b> كي تحط رابط المستخدم في href، راقب نوع الرابط وخلي غير http و https. حماية " و &lt; &gt; وحدها ما تكفيش، خاطر javascript: ما يحتاج حتى وحدة فيهم!<br><b>الفرق:</b> التنصيص يخرجك من الخاصية، بصح javascript: يخدم داخل href بلا ما تخرج منو!</p></div>
 <div class="hint"><details><summary>💡 Hint 1</summary><p>حط كلمة عشوائية في Website وانشر تعليق. اسمك ولا رابط، والكلمة تاعك راهي مخبية في href ورا الاسم.</p></details></div>
 <div class="hint"><details><summary>💡 Hint 2</summary><p>علامة التنصيص محمية، ما تقدرش تخرج من href. بصح واش من نوع روابط يقبل href؟ كاين نوع يبدأ بـ javascript:</p></details></div>
 <div class="hint"><details><summary>🔓 Solution - الحل</summary><p>اكتب في Website:</p><code>javascript:alert(1)</code><p>انشر التعليق، ومن بعد اضغط على الاسم فوق تعليقك 👆</p></details></div>
