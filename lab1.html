@@ -27,7 +27,7 @@ a{color:#6a1b9a;font-weight:900}
 var oldAlert=window.alert;
 window.alert=function(msg){oldAlert(msg);var b=document.getElementById('solvedBox');b.style.display='block';b.innerHTML='✅ حليتها يا بطل! +100 نقطة 🔥<br><a href="index.html" style="color:#00ff00">⬅️ ارجع للصفحة الرئيسية</a>';(async()=>{try{let tk=await(await fetch('/api/token?lab=1')).json();await fetch('/api/solve',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({lab:1,token:tk.token})});let d=await(await fetch('/api/points')).json();document.getElementById('ptsTop').innerText=d.points||0;}catch(e){}})();};
 window.onload=async function(){let sv=[],p=0;try{let d=await(await fetch('/api/points')).json();sv=d.solved||[];p=d.points||0;}catch(e){}document.getElementById('ptsTop').innerText=p;if(sv.includes(1)){var b=document.getElementById('solvedBox');b.style.display='block';b.innerHTML='✅ حليتها من قبل! +100 نقطة<br><a href="index.html" style="color:#00ff00">⬅️ ارجع للصفحة الرئيسية</a>';}var q=new URLSearchParams(location.search).get('search');if(q)document.getElementById('s').value=q;};
-</script></head><body>
+</script><script src="points.js"></script></head><body>
 <div class="navbar"><div class="logo">Isako <span>School</span> 🛡️</div><div class="points">⭐ <span id="ptsTop">0</span> نقطة</div></div>
 <div class="wrap">
 <div class="cover"><h1>الدرس 1 - Reflected XSS 🔍</h1></div>

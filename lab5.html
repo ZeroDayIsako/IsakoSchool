@@ -18,7 +18,7 @@ code{direction:ltr;display:block;text-align:left;background:#000;color:#0f0;padd
 details{background:#fff8e1;border:1px solid #ffe082;color:#222;border-radius:12px;padding:14px;margin:12px 0;font-weight:800}
 summary{cursor:pointer;font-size:17px}
 #solvedBox{display:none;background:#064e2b;color:#fff;padding:16px;border-radius:12px;font-weight:900;text-align:center;margin:15px 0;line-height:1.8}
-.hero{background:linear-gradient(135deg,#111,#ff2222,#ff8800);color:#fff;border-radius:16px;padding:28px 20px;text-align:center;margin:12px 0}.hero h1{margin:0;font-size:26px;font-weight:900}.protect{background:#e8f5e9;border:2px solid #00c853;border-radius:16px;padding:16px;margin:15px 0}.protect h3{margin:0 0 8px;font-size:20px}.protect p{font-size:19px;font-weight:800;line-height:2;color:#222}</style></head><body>
+.hero{background:linear-gradient(135deg,#111,#ff2222,#ff8800);color:#fff;border-radius:16px;padding:28px 20px;text-align:center;margin:12px 0}.hero h1{margin:0;font-size:26px;font-weight:900}.protect{background:#e8f5e9;border:2px solid #00c853;border-radius:16px;padding:16px;margin:15px 0}.protect h3{margin:0 0 8px;font-size:20px}.protect p{font-size:19px;font-weight:800;line-height:2;color:#222}</style><script src="points.js"></script></head><body>
 <div class="navbar"><div class="logo"><a href="index.html">🛡️ Isako <span>School</span></a></div><div class="points">⭐ <span id="ptsTop">0</span> نقطة</div></div>
 <div class="wrap">
 <div id="solvedBox"></div><div class="hero"><h1>🔍 DOM XSS في jQuery href</h1></div>
@@ -60,6 +60,6 @@ if(returnPath){
     }
   });
 }
-(async()=>{try{let s=await(await fetch('/api/points')).json();let pts={1:100,2:150,3:200,4:250,5:250,6:300};let p=0;s.solved.forEach(i=>p+=pts[i]||0);document.getElementById('ptsTop').innerText=p;if(s.solved.includes(5)){let b=document.getElementById('solvedBox');b.style.display='block';b.innerHTML='✅ حليتها من قبل! +250 نقطة<br><a href="index.html" style="color:#00ff00">⬅️ ارجع للصفحة الرئيسية</a>';}}catch(e){}})();
+(async()=>{try{let s=await(await fetch('/api/points')).json();let pts={0:50,1:100,2:150,3:200,4:250,5:250,6:300};let p=0;s.solved.forEach(i=>p+=pts[i]||0);document.getElementById('ptsTop').innerText=p;if(s.solved.includes(5)){let b=document.getElementById('solvedBox');b.style.display='block';b.innerHTML='✅ حليتها من قبل! +250 نقطة<br><a href="index.html" style="color:#00ff00">⬅️ ارجع للصفحة الرئيسية</a>';}}catch(e){}})();
 </script>
 <script>document.cookie="session=IsakoSecret123; path=/";</script></body></html>

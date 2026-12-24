@@ -34,7 +34,7 @@ function doSearch(){
   window.location.href='lab4.html?search='+encodeURIComponent(v);
 }
 window.onload=function(){
-  (async()=>{try{let s=await(await fetch('/api/points')).json();let pts={1:100,2:150,3:200,4:250,5:250,6:300};let p=0;s.solved.forEach(i=>p+=pts[i]||0);document.getElementById('ptsTop').innerText=p;if(s.solved.includes(4)){let b=document.getElementById('solvedBox');b.style.display='block';b.innerHTML='✅ حليتها من قبل! +250 نقطة<br><a href="index.html" style="color:#00ff00">⬅️ ارجع للصفحة الرئيسية</a>';}}catch(e){}})();
+  (async()=>{try{let s=await(await fetch('/api/points')).json();let pts={0:50,1:100,2:150,3:200,4:250,5:250,6:300};let p=0;s.solved.forEach(i=>p+=pts[i]||0);document.getElementById('ptsTop').innerText=p;if(s.solved.includes(4)){let b=document.getElementById('solvedBox');b.style.display='block';b.innerHTML='✅ حليتها من قبل! +250 نقطة<br><a href="index.html" style="color:#00ff00">⬅️ ارجع للصفحة الرئيسية</a>';}}catch(e){}})();
 var params=new URLSearchParams(location.search);
   var q=params.get('search');
   if(q){
@@ -52,7 +52,7 @@ var params=new URLSearchParams(location.search);
   }
 };
 </script>
-</head>
+<script src="points.js"></script></head>
 <body>
 <div class="navbar"><div class="logo">🛡️ Isako <span>School</span></div><div class="points">⭐ <span id="ptsTop">0</span> نقطة</div></div>
 <div class="wrap">

@@ -32,7 +32,7 @@ window.alert=function(x){oldAlert(x);solve();};
 window.print=function(){oldAlert('print()');solve();};
 async function solve(){if(solved)return;solved=true;let tk=await(await fetch('/api/token?lab=6')).json();let r=await(await fetch('/api/solve',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({lab:6,token:tk.token})})).json();if(r.ok){document.getElementById('ptsTop').innerText=r.points;let b=document.getElementById('solvedBox');b.style.display='block';b.innerHTML='✅ حليتها! +300 نقطة<br><a href="index.html" style="color:#00ff00">⬅️ ارجع للصفحة الرئيسية</a>';}}
 window.onload=async function(){
- try{let s=await(await fetch('/api/points')).json();let pts={1:100,2:150,3:200,4:250,5:250,6:300};let p=0;s.solved.forEach(i=>p+=pts[i]||0);document.getElementById('ptsTop').innerText=p;if(s.solved.includes(6)){let b=document.getElementById('solvedBox');b.style.display='block';b.innerHTML='✅ حليتها من قبل! +300 نقطة<br><a href="index.html" style="color:#00ff00">⬅️ ارجع للصفحة الرئيسية</a>';}}catch(e){}
+ try{let s=await(await fetch('/api/points')).json();let pts={0:50,1:100,2:150,3:200,4:250,5:250,6:300};let p=0;s.solved.forEach(i=>p+=pts[i]||0);document.getElementById('ptsTop').innerText=p;if(s.solved.includes(6)){let b=document.getElementById('solvedBox');b.style.display='block';b.innerHTML='✅ حليتها من قبل! +300 نقطة<br><a href="index.html" style="color:#00ff00">⬅️ ارجع للصفحة الرئيسية</a>';}}catch(e){}
  $(window).on('hashchange',function(){
    let hash=decodeURIComponent(location.hash.slice(1));
    document.getElementById('debug').textContent='hash = '+hash;
@@ -43,7 +43,7 @@ window.onload=async function(){
  if(location.hash)$(window).trigger('hashchange');
 };
 </script>
-</head>
+<script src="points.js"></script></head>
 <body>
 <div class="navbar"><div class="logo">🛡️ Isako <span>School</span></div><div class="points">⭐ <span id="ptsTop">0</span> نقطة</div></div>
 <div class="wrap">

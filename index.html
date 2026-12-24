@@ -50,7 +50,7 @@ async function render(){ try{ let r=await fetch('/api/points'); let d=await r.js
 async function restartAll(){ if(confirm('تمسح كلش؟')){ try{ await fetch('/api/reset',{method:'POST'}); }catch(e){} location.reload(); } }
 window.onload=render;
 </script>
-</head>
+<script src="points.js"></script></head>
 <body>
 <div class="navbar"><div class="logo">🛡️ Isako <span>School</span></div><div class="points">⭐ <span id="ptsTop">0</span> نقطة</div></div>
 <div class="wrap">

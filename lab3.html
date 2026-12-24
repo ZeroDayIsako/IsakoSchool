@@ -25,7 +25,7 @@ code{background:#000;color:#00ff00;padding:6px 10px;border-radius:6px;font-size:
 .protect h3{color:#006400;font-size:22px;font-weight:900;margin:0}
 .protect p{font-size:19px;font-weight:800;line-height:2;color:#222}
 </style>
-</head>
+<script src="points.js"></script></head>
 <body>
 <div class="navbar"><div class="logo">🛡️ Isako <span>School</span></div><div class="points">⭐ <span id="ptsTop">0</span> نقطة</div></div>
 <div class="wrap">
@@ -76,7 +76,7 @@ function doSearch(){
   window.location.href='lab3.html?search='+encodeURIComponent(v);
 }
 window.onload=function(){
-  (async()=>{try{let s=await(await fetch('/api/points')).json();let pts={1:100,2:150,3:200,4:250,5:250,6:300};let p=0;s.solved.forEach(i=>p+=pts[i]||0);document.getElementById('ptsTop').innerText=p;if(s.solved.includes(3)){let b=document.getElementById('solvedBox');b.style.display='block';b.innerHTML='✅ حليتها من قبل! +200 نقطة<br><a href="index.html" style="color:#00ff00">⬅️ ارجع للصفحة الرئيسية</a>';}}catch(e){}})();
+  (async()=>{try{let s=await(await fetch('/api/points')).json();let pts={0:50,1:100,2:150,3:200,4:250,5:250,6:300};let p=0;s.solved.forEach(i=>p+=pts[i]||0);document.getElementById('ptsTop').innerText=p;if(s.solved.includes(3)){let b=document.getElementById('solvedBox');b.style.display='block';b.innerHTML='✅ حليتها من قبل! +200 نقطة<br><a href="index.html" style="color:#00ff00">⬅️ ارجع للصفحة الرئيسية</a>';}}catch(e){}})();
   document.getElementById('tries').innerText=localStorage.getItem('tries3')||'0';
   var q=new URLSearchParams(window.location.search).get('search')||'';
   if(q && q.includes('<svg') && q.includes('alert(1)')){ (async()=>{let tk=await (await fetch('/api/token?lab=3')).json(); fetch('/api/solve',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({lab:3,token:tk.token})})})(); }
